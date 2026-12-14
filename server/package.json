@@ -1,7 +1,7 @@
 {
-  "name": "mandatory_2",
-  "version": "0.0.1",
-  "description": "vacation soon",
+  "name": "my-mtg-favorites-server",
+  "version": "1.0.0",
+  "description": "Express backend for My MTG Favorites",
   "license": "MIT",
   "author": "Felix Llambias",
   "type": "module",
@@ -16,7 +16,8 @@
     "dotenv": "^18.0.9",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
-    "nodemailer": "^10.6.2"
+    "nodemailer": "^10.6.2",
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "cross-env": "^10.1.0",

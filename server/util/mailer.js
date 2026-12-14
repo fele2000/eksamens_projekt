@@ -23,7 +23,7 @@ export async function sendWelcomeEmail(email) {
     const mailer = await getTransporter();
 
     const info = await mailer.sendMail({
-      from: '"MTG Commander" <no-reply@mtg.dk>',
+      from: '"My MTG Favorites" <no-reply@mtg.dk>',
       to: email,
       subject: "Welcome!",
       text: `Welcome ${email}! Your account has been created.`,

@@ -1,4 +1,7 @@
+<script>
+  import { Link } from "svelte-routing";
+</script>
 
 <footer>
-<h2>Footer</h2>
+  <Link to="/privacy">Privacy policy</Link>
 </footer>

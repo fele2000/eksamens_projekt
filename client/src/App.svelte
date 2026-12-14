@@ -15,6 +15,8 @@
   import Footer from "./components/Footer/Footer.svelte";
   import PrivateRoute from "./components/PrivateRoute/PrivateRoute.svelte";
   import SignUp from "./pages/SignUp/SignUp.svelte";
+  import Account from "./pages/Account/Account.svelte";
+  import Privacy from "./pages/Privacy/Privacy.svelte";
 
   onMount(async () => {
     const result = await fetchGet("/api/auth/me");
@@ -32,9 +34,11 @@
     <Route path="/signup"><SignUp /></Route>
     <Route path="/favorites"><PrivateRoute><Favorites /></PrivateRoute></Route>
     <Route path="/cards"><TopCards /></Route>
-    <Route path="/cards/:slug"><CardDetails /></Route>
+    <Route path="/cards/:slug" let:params><CardDetails slug={params.slug} /></Route>
     <Route path="/commanders"><TopCommanders /></Route>
     <Route path="/commander-of-the-day"><CommanderOfTheDay /></Route>
+    <Route path="/account"><PrivateRoute><Account /></PrivateRoute></Route>
+    <Route path="/privacy"><Privacy /></Route>
   </main>
   <Footer />
 </Router>

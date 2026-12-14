@@ -1,6 +1,8 @@
 import "dotenv/config";
 import express from "express";
+import http from "http";
 import session from "express-session";
+import { Server } from "socket.io";
 import authRouter from "./routers/authRouter.js";
 import cardsRouter from "./routers/cardsRouter.js";
 import commandersRouter from "./routers/commandersRouter.js";
@@ -10,14 +12,14 @@ const app = express();
 
 app.use(express.json());
 
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie: { secure: false },
-  }),
-);
+const sessionMiddleware = session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { secure: false },
+});
+
+app.use(sessionMiddleware);
 
 // Routers
 app.use(authRouter);
@@ -25,13 +27,32 @@ app.use(cardsRouter);
 app.use(commandersRouter);
 app.use(favoritesRouter);
 
+// Sockets
+const server = http.createServer(app);
+const io = new Server(server);
+
+// Gives the sockets access to the session, so we know who is logged in
+io.engine.use(sessionMiddleware);
+
+io.on("connection", (socket) => {
+  socket.on("client-sent-message", (data) => {
+    const user = socket.request.session.user;
+    const message = data.message?.trim();
+
+    if (!user || !message) {
+      return;
+    }
+
+    // Only the part before @ is shown, so the full email is not shared with other users
+    io.emit("server-sent-message", {
+      username: user.email.split("@")[0],
+      message,
+    });
+  });
+});
+
 const PORT = process.env.PORT ?? 9090;
 
-const server = app.listen(PORT, (error) => {
-  if (error) {
-    console.log("Error starting the server", error);
-    return;
-  }
-
-  console.log(`Server is running on port: ${server.address().port}`);
+server.listen(PORT, () => {
+  console.log(`Server is running on port: ${PORT}`);
 });

@@ -1,6 +1,7 @@
 import db from "../database/connection.js";
 import bcrypt from "bcrypt";
 import { Router } from "express";
+import isAuthenticated from "../middleware/isAuthenticated.js";
 import { sendWelcomeEmail } from "../util/mailer.js";
 
 const router = Router();
@@ -41,12 +42,18 @@ router.post("/api/auth/logout", (req, res) => {
 });
 
 router.post("/api/auth/signup", async (req, res) => {
-  const { email, password } = req.body || {};
+  const { email, password, acceptedPrivacy } = req.body || {};
 
   if (!email || !password) {
     return res
       .status(400)
       .send({ errorMessage: "Email and password are required" });
+  }
+
+  if (!acceptedPrivacy) {
+    return res
+      .status(400)
+      .send({ errorMessage: "You must accept the privacy policy" });
   }
 
   // Requires email to have XX@XX.XX
@@ -71,6 +78,18 @@ router.post("/api/auth/signup", async (req, res) => {
     console.log(error);
     res.status(500).send({ errorMessage: "Error in creating a new user" });
   }
+});
+
+// GDPR: the user can delete their account and all their data
+router.delete("/api/auth/me", isAuthenticated, (req, res) => {
+  const userId = req.session.user.id;
+
+  db.prepare("DELETE FROM favorites WHERE user_id = ?").run(userId);
+  db.prepare("DELETE FROM users WHERE id = ?").run(userId);
+
+  req.session.destroy(() => {
+    res.send({ data: "Your account has been deleted" });
+  });
 });
 
 export default router;

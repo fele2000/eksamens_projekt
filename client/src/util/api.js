@@ -11,3 +11,8 @@ export async function fetchPost(endpoint, body = {}) {
   });
   return await response.json();
 }
+
+export async function fetchDelete(endpoint) {
+  const response = await fetch(endpoint, { method: "DELETE" });
+  return await response.json();
+}

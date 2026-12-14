@@ -1,0 +1,10 @@
+/* Water.css limits the page to 800px, which is too narrow for the card grids */
+body {
+  max-width: 1100px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}

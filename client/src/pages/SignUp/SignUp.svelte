@@ -5,10 +5,15 @@
 
   let email = $state("");
   let password = $state("");
+  let acceptedPrivacy = $state(false);
 
   async function signup(event) {
     event.preventDefault();
-    const result = await fetchPost("/api/auth/signup", { email, password });
+    const result = await fetchPost("/api/auth/signup", {
+      email,
+      password,
+      acceptedPrivacy,
+    });
 
     if (result.errorMessage) {
       toast.error(result.errorMessage);
@@ -25,7 +30,18 @@
 <form onsubmit={signup}>
   <input type="email" placeholder="Email" bind:value={email} />
   <input type="password" placeholder="Password" bind:value={password} />
+  <label>
+    <input type="checkbox" bind:checked={acceptedPrivacy} required />
+    I have read and accept the <Link to="/privacy">privacy policy</Link>
+  </label>
   <button type="submit">Sign up</button>
 </form>
 
 <p>Already have an account? <Link to="/login">Log in</Link></p>
+
+<style>
+  label {
+    display: block;
+    margin-bottom: 1rem;
+  }
+</style>
