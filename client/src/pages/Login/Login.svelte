@@ -6,7 +6,6 @@
 
   let email = $state("");
   let password = $state("");
-  let errorMessage = $state("");
 
   async function login(event) {
     // Prevents the browser from reloading the site

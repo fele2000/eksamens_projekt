@@ -29,7 +29,13 @@
 
 <form onsubmit={signup}>
   <input type="email" placeholder="Email" bind:value={email} />
-  <input type="password" placeholder="Password" bind:value={password} />
+  <input
+    type="password"
+    placeholder="Password (at least 8 characters)"
+    bind:value={password}
+    minlength="8"
+    required
+  />
   <label>
     <input type="checkbox" bind:checked={acceptedPrivacy} required />
     I have read and accept the <Link to="/privacy">privacy policy</Link>

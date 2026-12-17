@@ -19,8 +19,13 @@
   import Privacy from "./pages/Privacy/Privacy.svelte";
 
   onMount(async () => {
-    const result = await fetchGet("/api/auth/me");
-    user.set(result.data);
+    try {
+      const result = await fetchGet("/api/auth/me");
+      user.set(result.data ?? null);
+    } catch {
+      // Without an answer from the server, the user is treated as logged out
+      user.set(null);
+    }
   });
 </script>
 

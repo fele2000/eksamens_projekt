@@ -30,7 +30,7 @@ router.post("/api/auth/login", async (req, res) => {
 
     res.send({ data: req.session.user });
   } catch (error) {
-    console.log(error);
+    console.error(error);
     res.status(500).send({ errorMessage: "Unexpected Error" });
   }
 });
@@ -48,6 +48,12 @@ router.post("/api/auth/signup", async (req, res) => {
     return res
       .status(400)
       .send({ errorMessage: "Email and password are required" });
+  }
+
+  if (password.length < 8) {
+    return res
+      .status(400)
+      .send({ errorMessage: "Password must be at least 8 characters" });
   }
 
   if (!acceptedPrivacy) {
@@ -75,7 +81,7 @@ router.post("/api/auth/signup", async (req, res) => {
     if (error.message.includes("UNIQUE")) {
       return res.status(409).send({ errorMessage: "Email is already in use" });
     }
-    console.log(error);
+    console.error(error);
     res.status(500).send({ errorMessage: "Error in creating a new user" });
   }
 });

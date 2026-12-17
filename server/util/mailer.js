@@ -1,7 +1,8 @@
 import nodemailer from "nodemailer";
 
 let transporter;
-// Det meste er kopieret direkte fra internettet
+
+// Creates the Ethereal test account once and reuses it for all emails
 async function getTransporter() {
   if (!transporter) {
     const testAccount = await nodemailer.createTestAccount();
@@ -27,11 +28,11 @@ export async function sendWelcomeEmail(email) {
       to: email,
       subject: "Welcome!",
       text: `Welcome ${email}! Your account has been created.`,
-      html: `<h1>Welcome!</h1><p>Your account <b>${email}</b> has been created.</p>`,
+      html: `<h1>Welcome!</h1><p>Your account has been created.</p>`,
     });
 
     console.log("Welcome email preview:", nodemailer.getTestMessageUrl(info));
   } catch (error) {
-    console.log("Could not send welcome email", error);
+    console.error("Could not send welcome email", error);
   }
 }
