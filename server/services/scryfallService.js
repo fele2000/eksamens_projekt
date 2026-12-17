@@ -18,8 +18,12 @@ export async function getCardBySlug(slug) {
     { headers },
   );
 
-  if (!response.ok) {
+  if (response.status === 404) {
     return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Scryfall responded with ${response.status}`);
   }
 
   const result = await response.json();

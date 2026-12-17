@@ -17,6 +17,7 @@
   import SignUp from "./pages/SignUp/SignUp.svelte";
   import Account from "./pages/Account/Account.svelte";
   import Privacy from "./pages/Privacy/Privacy.svelte";
+  import NotFound from "./pages/NotFound/NotFound.svelte";
 
   onMount(async () => {
     try {
@@ -44,6 +45,7 @@
     <Route path="/commander-of-the-day"><CommanderOfTheDay /></Route>
     <Route path="/account"><PrivateRoute><Account /></PrivateRoute></Route>
     <Route path="/privacy"><Privacy /></Route>
+    <Route><NotFound /></Route>
   </main>
   <Footer />
 </Router>

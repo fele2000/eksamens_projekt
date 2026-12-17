@@ -37,16 +37,17 @@ io.engine.use(sessionMiddleware);
 io.on("connection", (socket) => {
   socket.on("client-sent-message", (data) => {
     const user = socket.request.session.user;
-    const message = data.message?.trim();
+    const message = data?.message;
 
-    if (!user || !message) {
+    // The data comes from the browser, so it can be missing or have the wrong type
+    if (!user || typeof message !== "string" || !message.trim()) {
       return;
     }
 
     // Only the part before @ is shown, so the full email is not shared with other users
     io.emit("server-sent-message", {
       username: user.email.split("@")[0],
-      message,
+      message: message.trim(),
     });
   });
 });

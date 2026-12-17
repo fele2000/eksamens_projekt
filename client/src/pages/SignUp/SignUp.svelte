@@ -31,11 +31,12 @@
   <input type="email" placeholder="Email" bind:value={email} />
   <input
     type="password"
-    placeholder="Password (at least 8 characters)"
+    placeholder="Password"
     bind:value={password}
     minlength="8"
     required
   />
+  <small>The password must be at least 8 characters.</small>
   <label>
     <input type="checkbox" bind:checked={acceptedPrivacy} required />
     I have read and accept the <Link to="/privacy">privacy policy</Link>
@@ -48,6 +49,6 @@
 <style>
   label {
     display: block;
-    margin-bottom: 1rem;
+    margin: 0.5rem 0 1rem;
   }
 </style>

@@ -1,17 +1,17 @@
 <script>
   import { onMount } from "svelte";
-  import { toast } from "svelte-sonner";
   import { fetchGet } from "../../util/api.js";
   import CardInfo from "../../components/CardInfo/CardInfo.svelte";
 
   let { slug } = $props();
   let card = $state(null);
+  let errorMessage = $state("");
 
   onMount(async () => {
     const result = await fetchGet(`/api/cards/${slug}`);
 
     if (result.errorMessage) {
-      toast.error(result.errorMessage);
+      errorMessage = result.errorMessage;
       return;
     }
 
@@ -23,4 +23,6 @@
 
 {#if card}
   <CardInfo {card} />
+{:else if errorMessage}
+  <p>{errorMessage}</p>
 {/if}

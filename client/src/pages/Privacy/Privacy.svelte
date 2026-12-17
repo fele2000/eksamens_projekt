@@ -1,11 +1,12 @@
 <h1>Privacy policy</h1>
 
-<p>Last updated: December 14, 2026</p>
+<p>Last updated: December 17, 2026</p>
 
 <h2>Who is responsible</h2>
 <p>
   This website is run by Felix Llambias as a school project. Felix Llambias is
-  responsible for the personal data described below.
+  responsible for the personal data described below and can be contacted at
+  <a href="mailto:fllambias@hotmail.com">fllambias@hotmail.com</a>.
 </p>
 
 <h2>What data we store</h2>
@@ -17,9 +18,10 @@
 
 <h2>Why we store it</h2>
 <p>
-  We only use your data to give you an account and save your favorites. The
-  legal basis is that it is necessary to provide the service you sign up for
-  (GDPR article 6(1)(b)). Your data is never sold or used for marketing.
+  We only use your data to give you an account, send you a welcome email and
+  save your favorites. The legal basis is that it is necessary to provide the
+  service you sign up for (GDPR article 6(1)(b)). Your data is never sold or
+  used for marketing.
 </p>
 
 <h2>Chat</h2>
@@ -45,6 +47,10 @@
     Card lists are fetched from EDHREC (edhrec.com) by our server. No data about
     you is sent to EDHREC.
   </li>
+  <li>
+    The welcome email is sent through Ethereal (ethereal.email), a test email
+    service, which means Ethereal receives your email address when you sign up.
+  </li>
 </ul>
 
 <h2>How long we keep it</h2>
@@ -54,6 +60,7 @@
 <p>
   You have the right to see, correct and delete your data. You can delete your
   account and all your data at any time from the account page, which you reach
-  by clicking your email in the menu. You can also contact Felix Llambias with
-  any questions about your data.
+  by clicking your email in the menu. For anything else, write to
+  <a href="mailto:fllambias@hotmail.com">fllambias@hotmail.com</a>. You can also
+  complain to the Danish Data Protection Agency (datatilsynet.dk).
 </p>

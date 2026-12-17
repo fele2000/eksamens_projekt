@@ -1,5 +1,8 @@
 import { Router } from "express";
-import { getCommanderOfTheDaySlug, getTopCommanders } from "../services/edhrecService.js";
+import {
+  getCommanderOfTheDaySlug,
+  getTopCommanders,
+} from "../services/edhrecService.js";
 import { getCardBySlug } from "../services/scryfallService.js";
 
 const router = Router();
@@ -19,7 +22,9 @@ router.get("/api/commanders/today", async (req, res) => {
     res.send({ data: await getCardBySlug(slug) });
   } catch (error) {
     console.error(error);
-    res.status(500).send({ errorMessage: "Could not fetch commander of the day" });
+    res
+      .status(500)
+      .send({ errorMessage: "Could not fetch commander of the day" });
   }
 });
 

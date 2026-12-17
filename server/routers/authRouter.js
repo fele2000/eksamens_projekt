@@ -37,6 +37,7 @@ router.post("/api/auth/login", async (req, res) => {
 
 router.post("/api/auth/logout", (req, res) => {
   req.session.destroy(() => {
+    res.clearCookie("connect.sid");
     res.send({ data: "Logged out" });
   });
 });
@@ -94,6 +95,7 @@ router.delete("/api/auth/me", isAuthenticated, (req, res) => {
   db.prepare("DELETE FROM users WHERE id = ?").run(userId);
 
   req.session.destroy(() => {
+    res.clearCookie("connect.sid");
     res.send({ data: "Your account has been deleted" });
   });
 });

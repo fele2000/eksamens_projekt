@@ -15,7 +15,8 @@ router.get("/api/favorites", isAuthenticated, async (req, res) => {
       favorites.map((favorite) => getCardBySlug(favorite.card_id)),
     );
 
-    res.send({ data: cards });
+    // Cards that Scryfall no longer knows are null and are left out
+    res.send({ data: cards.filter((card) => card !== null) });
   } catch (error) {
     console.error(error);
     res.status(500).send({ errorMessage: "Could not fetch favorites" });
@@ -50,7 +51,9 @@ router.post("/api/favorites", isAuthenticated, async (req, res) => {
     res.status(201).send({ data: "Added to favorites" });
   } catch (error) {
     if (error.message.includes("UNIQUE")) {
-      return res.status(409).send({ errorMessage: "Card is already a favorite" });
+      return res
+        .status(409)
+        .send({ errorMessage: "Card is already a favorite" });
     }
     console.error(error);
     res.status(500).send({ errorMessage: "Could not add favorite" });
